@@ -1,11 +1,11 @@
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
-
 -- See https://wiki.hypr.land/configuring/core/rules/
 
--- Example window rules that are useful
+--------- WINDOW RULES ---------
 
+-- Example window rules that are useful
 local suppressMaximizeRule = hl.window_rule({
     -- Ignore maximize requests from all apps. You'll probably like this.
     name  = "suppress-maximize-events",
@@ -14,7 +14,6 @@ local suppressMaximizeRule = hl.window_rule({
     suppress_event = "maximize",
 })
 -- suppressMaximizeRule:set_enabled(false)
-
 hl.window_rule({
     -- Fix some dragging issues with XWayland
     name  = "fix-xwayland-drags",
@@ -30,6 +29,18 @@ hl.window_rule({
     no_focus = true,
 })
 
+-- Hyprland-run windowrule
+hl.window_rule({
+    name  = "move-hyprland-run",
+    match = { class = "hyprland-run" },
+
+    move  = "20 monitor_h-120",
+    float = true,
+})
+
+
+
+---------- LAYER RULES ---------
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",
@@ -38,11 +49,11 @@ hl.window_rule({
 -- })
 -- overlayLayerRule:set_enabled(false)
 
--- Hyprland-run windowrule
-hl.window_rule({
-    name  = "move-hyprland-run",
-    match = { class = "hyprland-run" },
 
-    move  = "20 monitor_h-120",
-    float = true,
+-- Blur behind rofi
+hl.layer_rule({
+    name  = "blur-rofi",
+    match = { namespace = "^rofi$" },
+    blur  = true,
+    ignore_alpha = 0.5, -- skip the transparent corners outside the rounded border
 })

@@ -1,0 +1,12 @@
+/* glassmorphism dark theme - port of config/wofi/config */
+
+configuration {
+    modes: "drun,run";              /* drun reads .desktop files to list apps */
+    show-icons: true;               /* app icons */
+    drun-display-format: "{name}";  /* only the app name, like wofi */
+    case-sensitive: false;
+    terminal: "kitty";              /* used when terminal based apps are launched */
+}
+
+/* styling lives in base.rasi (like wofi's base.css) */
+@theme "base.rasi"

@@ -19,3 +19,6 @@ themes/colors.css
 # Ignore style.css of waybar and wofi (dynamically made using base.css and update_theme.sh script)
 config/waybar/style.css
 config/wofi/style.css
+
+# Ignore accent.rasi of rofi (dynamically made by its update_theme.sh script)
+config/rofi/accent.rasi
