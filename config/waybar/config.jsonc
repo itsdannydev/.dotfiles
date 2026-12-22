@@ -186,7 +186,12 @@
             "mode": "month", // month|year
             "mode-mon-col": 3, // months per column, only relevan for mode = year
             "weeks-pos": "left", // left|right
-            "on-scroll": 1 // scroll to change months (not working)
+            "on-scroll": 1 // how many months to move per scroll
+        },
+        // scroll over the clock to change months
+        "actions": {
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
         }
     },
 
