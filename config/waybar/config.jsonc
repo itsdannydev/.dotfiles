@@ -115,7 +115,7 @@
     },
     "backlight":{
        "format": "{percent}% <span size='130%'>{icon}</span>",
-       "format-icons": ["󰃠","󰃟","󰃝","󰃞"],
+       "format-icons": ["󰃞","󰃝","󰃟","󰃠"], // dim -> bright
        "tooltip": true,
        "tooltip-format": "brightness: {percent}%",
        "on-click": "brightnessctl set 100%-"
