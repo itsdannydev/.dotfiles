@@ -2,7 +2,6 @@
     "layer": "top",  // top|bottom|sometihgn|something
     "position":"top",  // top|bottom|left|right
 
-    "height": 40,
     "spacing": 2,
     
     "margin-top": 10,
