@@ -49,7 +49,6 @@
             "default": ["", ""]
         },
         "scroll-step": 1,
-        "on-click": "kitty -e alsamixer",
         "ignored-sinks": ["Easy Effects Sink"]
     }, 
     "network": {
