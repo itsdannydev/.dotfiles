@@ -3,9 +3,8 @@
 ACTIVE=$(hyprctl getoption decoration:active_opacity -j | jq .float)
 INACTIVE=$(hyprctl getoption decoration:inactive_opacity -j | jq .float)
 
-# Set full opacity
-hyprctl keyword decoration:active_opacity 1.0
-hyprctl keyword decoration:inactive_opacity 1.0
+# Set full opacity (hyprctl keyword does not work with the lua config, so use eval)
+hyprctl eval "hl.config({ decoration = { active_opacity = 1.0, inactive_opacity = 1.0 } })"
 
 # Small delay so it visually applies
 sleep 0.05
@@ -14,5 +13,4 @@ sleep 0.05
 grim -g "$(slurp)" - | wl-copy
 
 # Restore previous opacity
-hyprctl keyword decoration:active_opacity $ACTIVE
-hyprctl keyword decoration:inactive_opacity $INACTIVE
+hyprctl eval "hl.config({ decoration = { active_opacity = $ACTIVE, inactive_opacity = $INACTIVE } })"
