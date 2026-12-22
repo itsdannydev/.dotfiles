@@ -10,7 +10,8 @@ WALLPAPER_PATH="$DOTFILES_ROOT/themes/wallpapers/$WALLPAPER"
 command -v hyprctl &>/dev/null || exit
 
 # update border color
-hyprctl keyword general:col.active_border "rgba(${ACCENT:1}ee)" 2>/dev/null || true
+# (hyprctl keyword does not work with the lua config, so use eval)
+hyprctl eval "hl.config({ general = { col = { active_border = \"rgba(${ACCENT:1}ee)\" } } })" >/dev/null || true
 
 # update wallpaper
 if [[ -f "$WALLPAPER_PATH" && -z "$THEMECTL_SKIP_WALLPAPER_RELOAD" ]]; then
