@@ -13,7 +13,7 @@ echo "Starting Waybar config..."
 if ! command -v waybar >/dev/null 2>&1; then
     echo "waybar not found — skipped loading waybar."
 else
-    pkill -q waybar 2>/dev/null || true
+    pkill waybar 2>/dev/null || true
     sleep 0.5
     nohup waybar >/dev/null 2>&1 & 
     sleep 1
