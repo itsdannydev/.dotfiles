@@ -19,7 +19,8 @@ The goal of this repo is not to be a “one-size-fits-all” setup, but a **pers
 
 - **Hyprland configuration**
   - Uses hyprpaper as wallpaper manager
-  - Make sure to adjust default apps like terminal and menu in the config.
+  - Modular Lua config (`hyprland.lua` loads the files in `conf/`)
+  - Make sure to adjust default apps like terminal and menu in `config/hypr/conf/variables.lua`.
 - **Neovim configuration**
   - Modular Lua-based setup
   - Plugin management via `lazy.nvim`
@@ -27,10 +28,9 @@ The goal of this repo is not to be a “one-size-fits-all” setup, but a **pers
 - **Waybar configuration**
   - Floating style waybar with each module as pills.
   - Minimal config with Nerd Font Icons
-- **Wofi configuration**
-  - Honestly idk why I chose wofi.. I will change it
-  - Added just coz its easy to set up and I have a decent working application launcher
-  - Lot of issues: animation glitches, lag in loading, etc etc
+- **Rofi configuration**
+  - Application launcher with a dark glassmorphism theme
+  - Background blur comes from a Hyprland layer rule (`config/hypr/conf/rules.lua`)
 - **Desktop Entries**
   - APP ITSELF IS NOT INSTALLED
   - ONLY DESKTOP ENTRIES AND ICONS(for some) ARE ADDED
@@ -54,7 +54,7 @@ The goal of this repo is not to be a “one-size-fits-all” setup, but a **pers
 
 ## Wallpapers and Theming
 
-Wallpapers live in `themes/wallpapers/` and are managed by `config/hypr/scripts/themectl`. The accent color is always calculated automatically from the wallpaper image, and is then applied to the Hyprland borders, Waybar and Wofi.
+Wallpapers live in `themes/wallpapers/` and are managed by `config/hypr/scripts/themectl`. The accent color is always calculated automatically from the wallpaper image, and is then applied to the Hyprland borders, Waybar and Rofi.
 
 | Keybind | Action |
 | --- | --- |
@@ -89,7 +89,7 @@ The goal is that nothing visibly changes after the first frame:
 3. **The accent is calculated and applied before Waybar starts.** `themectl init` calculates the accent from `default.png`, writes the color files and waits for every tool's `update_theme.sh` to finish.
 4. **Waybar starts last**, so it opens already in the final accent color and never has to reload its styling.
 
-This is wired up in `config/hypr/conf/autostart.conf` (`themectl init; waybar`). The `;` is deliberate, so Waybar still starts even if `themectl init` fails.
+This is wired up in `config/hypr/conf/autostart.lua` (`themectl init; waybar`). The `;` is deliberate, so Waybar still starts even if `themectl init` fails.
 
 ---
 
@@ -97,25 +97,27 @@ This is wired up in `config/hypr/conf/autostart.conf` (`themectl init; waybar`).
 
 ### Requirements
 
-- Hyprland (tested on Hyprland 0.51.1)
+- Hyprland (tested on Hyprland 0.57.2, needs a version with Lua config support)
 - Neovim (tested on NVIM v0.11.5)
 - Waybar (tested on Waybar v0.13.0)
-- Wofi (tested on Wofi v1.5.3)
+- Rofi (tested on Rofi 2.1.2)
 - hyprpaper (wallpaper)
+- mako (notifications)
+- hyprpolkitagent (password prompts for apps that need admin rights)
 - ImageMagick (`magick`, calculates the accent color from the wallpaper)
 - grim, slurp and wl-clipboard (screenshots)
-- jq (used by the screenshot scripts)
+- jq (used by the screenshot and wallpaper scripts)
 - grimblast (area screenshot keybind)
 - brightnessctl (brightness keys and Waybar backlight)
 - playerctl (media keys)
-- kitty (terminal) and nautilus (file manager), the defaults set at the top of `hyprland.conf`
+- kitty (terminal) and nautilus (file manager), the defaults set in `config/hypr/conf/variables.lua`
 - tree (optional, `cd` lists the directory with it if installed)
 - Git
 - Chromium Browser (if you want desktop entries)
 
 ### Fonts
 
-Waybar and Wofi use the **JetBrainsMono Nerd Font**, which they look up by name, so it only has to be installed on the system. The installer's `Fonts` step handles this:
+Waybar and Rofi use the **JetBrainsMono Nerd Font**, which they look up by name, so it only has to be installed on the system. The installer's `Fonts` step handles this:
 
 - skips everything if the font is already in `~/.local/share/fonts/nerd`
 - otherwise copies the 4 bundled styles from `assets/fonts/nerd` (Nerd Fonts v3.4.0) there and refreshes the font cache with `fc-cache`
@@ -176,7 +178,7 @@ Each backup is named `<name>-<timestamp>`, where `<name>` is what the installer 
 
 To restore manually, copy the backup back to where it came from, under its original name (without the `-<timestamp>` part):
 
-- config folders (`hypr`, `nvim`, `waybar`, `wofi`) → `~/.config/<name>`
+- config folders (`hypr`, `nvim`, `waybar`, `rofi`) → `~/.config/<name>`
 - home files (`.bashrc`, `.bash_profile`) → `~/<name>`
 - desktop entries (`*.desktop`) → `~/.local/share/applications/<name>`
 

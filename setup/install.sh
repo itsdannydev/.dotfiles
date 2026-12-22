@@ -33,7 +33,6 @@ modules=(
     "Hyprland:hyprland.sh"
     "Bash:bash.sh"
     "Waybar:waybar.sh"
-    "Wofi:wofi.sh"
     "Rofi:rofi.sh"
     "DesktopEntries:desktop_entries.sh"
 )
