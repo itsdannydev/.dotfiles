@@ -5,7 +5,7 @@
 -- Set programs that you use
 local terminal_prg    = "kitty"
 local fileManager_prg = "nautilus"
-local menu_prg = "rofi -show run"
+local menu_prg = "rofi -show drun"
 
 return {
     terminal = terminal_prg,
