@@ -13,7 +13,7 @@ Dotfiles are used to customize tools, workflows, and editor behavior in a way th
 
 The goal of this repo is not to be a “one-size-fits-all” setup, but a **personal, evolving configuration** that reflects how I work.
 
-> Note: This setup is currently tested only on Linux (Fedora + Hyprland). Other platforms may require adjustments.
+> Note: This setup is currently tested only on Linux (Arch Linux + Hyprland). Other platforms may require adjustments.
 
 ## What’s inside (currently)
 
@@ -98,8 +98,8 @@ This is wired up in `config/hypr/conf/autostart.lua` (`themectl init; waybar`). 
 ### Requirements
 
 - Hyprland (tested on Hyprland 0.57.2, needs a version with Lua config support)
-- Neovim (tested on NVIM v0.11.5)
-- Waybar (tested on Waybar v0.13.0)
+- Neovim (tested on NVIM v0.13.0)
+- Waybar (tested on Waybar v0.16.0)
 - Rofi (tested on Rofi 2.1.2)
 - hyprpaper (wallpaper)
 - mako (notifications)
@@ -110,6 +110,8 @@ This is wired up in `config/hypr/conf/autostart.lua` (`themectl init; waybar`). 
 - grimblast (area screenshot keybind)
 - brightnessctl (brightness keys and Waybar backlight)
 - playerctl (media keys)
+- power-profiles-daemon (Waybar power profile module)
+- NetworkManager (`nmcli`) and bluez-utils (`bluetoothctl`), used when clicking the Waybar network and bluetooth modules
 - kitty (terminal) and nautilus (file manager), the defaults set in `config/hypr/conf/variables.lua`
 - tree (optional, `cd` lists the directory with it if installed)
 - Git
