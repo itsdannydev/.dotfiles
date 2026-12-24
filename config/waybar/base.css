@@ -33,15 +33,33 @@ window#waybar {
     padding: 3px;
 }
 
-/* workspaces: white number = has windows, grey = empty, filled = active */
+/* workspaces: accent number = has windows, grey = empty, filled = active
+ *
+ * Moving blob: every button has an accent fill, 0% wide unless active. It is parked on the
+ * side facing the active workspace (right for the ones before it, left for the ones after,
+ * that is the ".active ~ button" rule), so on a switch it flows out of the old one and into
+ * the new one. It also fades: see-through when inactive, solid when active (background-image).
+ * Speed: the 260ms values.
+ */
 #workspaces button {
     color: @accent;
-    background: transparent;
-    padding: 0 6px;
+    background-color: transparent;
+    background-image: linear-gradient(alpha(@accent, 0), alpha(@accent, 0));
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    background-position: 100% 0;
+    padding: 0 8px; /* same for active and inactive, so the width never changes */
     margin-right: 2px;
     min-width: 14px;
     border-radius: 8px;
-    transition: background 150ms ease, color 150ms ease;
+    transition:
+        background-size 260ms cubic-bezier(0.3, 0.9, 0.3, 1),
+        background-image 260ms ease,
+        background-color 150ms ease,
+        color 150ms ease;
+}
+#workspaces button.active ~ button {
+    background-position: 0 0;
 }
 /* number size. The app icons are sized relative to this (size='..%' in config.jsonc) */
 #workspaces button label {
@@ -52,13 +70,20 @@ window#waybar {
 }
 #workspaces button:hover {
     color: @text;
-    background: @hover;
+    background-color: @hover;
 }
 #workspaces button.active {
     color: @on_accent;
-    background: @accent;
-    padding: 0 12px;
+    background-image: linear-gradient(@accent, @accent);
+    background-size: 100% 100%;
     font-weight: bold;
+    /* the last line keeps the fill on the side it came from until it is full */
+    transition:
+        background-size 260ms cubic-bezier(0.3, 0.9, 0.3, 1),
+        background-image 260ms ease,
+        background-color 150ms ease,
+        color 150ms ease,
+        background-position 1ms linear 260ms;
 }
 /* app icons on the active workspace: white on a dark accent, black on a light one, see "format-icons" in config.jsonc */
 #workspaces button.active label {
@@ -66,10 +91,10 @@ window#waybar {
 }
 #workspaces button.urgent {
     color: #101014;
-    background: @warn;
+    background-color: @warn;
 }
 
-/* window title (hidden on an empty workspace) */
+/* app name (hidden on an empty workspace) */
 #window {
     padding: 0 10px 0 8px;
 }
