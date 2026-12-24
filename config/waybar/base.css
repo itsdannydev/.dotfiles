@@ -61,6 +61,31 @@ window#waybar {
 #workspaces button.active ~ button {
     background-position: 0 0;
 }
+/* STREAK (delete down to END STREAK to remove): the numbers you jump over flash faintly.
+ * They switch between "before" and "after" the active one, which changes their animation
+ * name and so starts it. That is why there are two identical ones. Strength: the 0.3 values.
+ */
+@keyframes streak-right {
+    from { background-color: alpha(@accent, 0); }
+    25%  { background-color: alpha(@accent, 0.3); }
+    to   { background-color: alpha(@accent, 0); }
+}
+@keyframes streak-left {
+    from { background-color: alpha(@accent, 0); }
+    25%  { background-color: alpha(@accent, 0.3); }
+    to   { background-color: alpha(@accent, 0); }
+}
+#workspaces button {
+    animation: streak-right 320ms ease-out;
+}
+#workspaces button.active ~ button {
+    animation: streak-left 320ms ease-out;
+}
+#workspaces button.active {
+    animation: none;
+}
+/* END STREAK */
+
 /* number size. The app icons are sized relative to this (size='..%' in config.jsonc) */
 #workspaces button label {
     font-size: 14px;
