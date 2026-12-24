@@ -35,12 +35,14 @@
         "persistent-workspaces": { "*": 10 },
         // icons next to the number for these windows (title or class, regex).
         // Each icon starts with a space, so workspaces without icons stay compact.
+        // size = icon size, rise = up/down (more negative = lower). The low line_height keeps big
+        // icons from making the bar taller or moving the number.
         "window-rewrite": {
-            "title<.*youtube.*>": " <span size='125%' rise='-1000' color='#ff3b3b'></span>",
-            "title<.*whatsapp.*>": " <span size='125%' rise='-1000' color='#2bd46a'></span>",
-            "title<.*nvim.*>": " <span size='125%' rise='-1000' color='#6cc04a'></span>",
-            "class<.*discord.*>": " <span size='125%' rise='-1000' color='#7983f5'></span>",
-            "class<spotify>": " <span size='125%' rise='-1000' color='#1ed760'></span>"
+            "title<.*youtube.*>": " <span size='186%' rise='-4500' line_height='0.3' color='#ff3b3b'></span>",
+            "title<.*whatsapp.*>": " <span size='186%' rise='-4500' line_height='0.3' color='#2bd46a'></span>",
+            "title<.*nvim.*>": " <span size='186%' rise='-4500' line_height='0.3' color='#6cc04a'></span>",
+            "class<.*discord.*>": " <span size='186%' rise='-4500' line_height='0.3' color='#7983f5'></span>",
+            "class<spotify>": " <span size='186%' rise='-4500' line_height='0.3' color='#1ed760'></span>"
         },
         "window-rewrite-default": "", // other windows: no icon
         "format-window-separator": "",

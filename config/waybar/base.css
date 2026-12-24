@@ -43,6 +43,10 @@ window#waybar {
     border-radius: 8px;
     transition: background 150ms ease, color 150ms ease;
 }
+/* number size. The app icons are sized relative to this (size='..%' in config.jsonc) */
+#workspaces button label {
+    font-size: 14px;
+}
 #workspaces button.empty {
     color: @dim;
 }
