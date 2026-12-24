@@ -65,3 +65,12 @@ hl.layer_rule({
     blur  = true,
     ignore_alpha = 0.5, -- skip the empty space between the groups
 })
+
+-- Blur behind mako's notifications, and slide them in from the right
+hl.layer_rule({
+    name  = "blur-notifications",
+    match = { namespace = "^notifications$" },
+    blur  = true,
+    ignore_alpha = 0.05,
+    animation = "slide right",
+})

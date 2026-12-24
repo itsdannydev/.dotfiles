@@ -1,0 +1,62 @@
+# Dark glass popups matching waybar and rofi. Apply changes with: makoctl reload
+# The blur comes from a layer rule in config/hypr/conf/rules.lua.
+
+# accent colors and the text layout (format), written by update_theme.sh from the wallpaper
+include=~/.config/mako/accent
+
+# ---- look ----
+font=JetBrainsMono Nerd Font Mono 10.5
+# clear glass: a faint white tint, last two digits = opacity in hex
+background-color=#ffffff0d
+text-color=#e8e8ec
+border-size=1
+border-radius=14
+width=370
+height=180
+padding=14,16
+margin=0,0,10
+outer-margin=8,10,0,0
+icons=1
+max-icon-size=52
+icon-border-radius=10
+icon-location=left
+icon-path=/usr/share/icons/Adwaita:/usr/share/icons/AdwaitaLegacy
+
+# ---- behaviour ----
+anchor=top-right
+layer=overlay
+max-visible=4
+default-timeout=5000
+# left click: open, right click: dismiss, middle click: dismiss all
+on-button-left=invoke-default-action
+on-button-right=dismiss
+on-button-middle=dismiss-all
+
+# ---- per urgency ----
+[urgency=low]
+text-color=#e8e8ecaa
+default-timeout=3000
+
+# stays until you dismiss it
+[urgency=critical]
+background-color=#ff2a3c33
+border-color=#ff5c5c
+format=<span size="small" weight="bold" letter_spacing="1500" text_transform="uppercase" color="#ff5c5c">󰀦 %a</span>\n<span size="large" weight="bold">%s</span>\n<span color="#f0d4d8">%b</span>
+default-timeout=0
+
+# ---- per app ----
+# bigger album art
+[app-name=Spotify]
+max-icon-size=76
+
+# ---- the "more waiting" pill, when over max-visible ----
+[hidden]
+padding=6,14
+text-alignment=center
+
+# ---- do not disturb: makoctl mode -t dnd (critical ones still show) ----
+[mode=dnd]
+invisible=1
+
+[mode=dnd urgency=critical]
+invisible=0
