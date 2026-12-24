@@ -51,13 +51,20 @@ apply_wallpaper() {
     echo "$(basename "$wallpaper_path")" > "${STATE_DIR}/current_wallpaper_name"
 }
 
+# Accents show up on dark glass (waybar, rofi), so a dark accent is hard to see there.
+# Wallpaper accents darker than this get lightened, keeping their hue. 0-255, as the eye sees it.
+# Keep it above the 128 in waybar/update_theme.sh to get dark text on the accent.
+MIN_ACCENT_BRIGHTNESS=132
+# Used when the wallpaper has no real color (black, white or grey)
+NEUTRAL_ACCENT="#c0c0c0"
+
 accent_from_wallpaper() {
     [[ -z "$1" ]] && echo "Usage: accent <image>" && return 1
     accent_hex_from_wallpaper=$(magick "$1" \
         -resize 50x50! \
         -colorspace HSL \
         txt:- 2>/dev/null | \
-    awk '
+    awk -v min="$MIN_ACCENT_BRIGHTNESS" -v neutral="$NEUTRAL_ACCENT" '
         NR > 1 {
             if (match($0, /hsla?\(([0-9.]+),([0-9.]+)%,([0-9.]+)%/, a)) {
                 h = a[1]; s = a[2]; l = a[3]
@@ -69,9 +76,19 @@ accent_from_wallpaper() {
             }
         }
         END {
+            if (best < 5) { printf "%s", neutral; exit }
             h = bh/360; s = bs/100; l = bl/100
             if (s > 1) s = 1
             if (l > 1) l = 1
+            set_rgb()
+            while (255 * (0.299*r + 0.587*g + 0.114*b) < min && l < 1) {
+                l += 0.01
+                set_rgb()
+            }
+            printf "#%02x%02x%02x", int(r*255), int(g*255), int(b*255)
+        }
+        # h, s, l -> r, g, b (all 0-1)
+        function set_rgb(    p, q) {
             if (s == 0) { r = g = b = l }
             else {
                 q = l < 0.5 ? l*(1+s) : l+s-l*s
@@ -83,7 +100,6 @@ accent_from_wallpaper() {
             r = r < 0 ? 0 : (r > 1 ? 1 : r)
             g = g < 0 ? 0 : (g > 1 ? 1 : g)
             b = b < 0 ? 0 : (b > 1 ? 1 : b)
-            printf "#%02x%02x%02x", int(r*255), int(g*255), int(b*255)
         }
         function hue2rgb(p, q, t) {
             if (t < 0) t += 1
