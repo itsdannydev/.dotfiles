@@ -1,12 +1,13 @@
-/* glassmorphism dark theme - port of config/wofi/config */
+/* App launcher: a glass search bar that grows as you type. Styling is in base.rasi */
 
 configuration {
-    modes: "drun,run";              /* drun reads .desktop files to list apps */
+    modes: "combi";
+    combi-modes: "empty:~/.config/rofi/empty.sh,drun"; /* empty.sh: Enter on an empty bar closes rofi. drun: apps */
+    combi-display-format: "{text}"; /* no mode name in front of each app */
     show-icons: true;               /* app icons */
-    drun-display-format: "{name}";  /* only the app name, like wofi */
+    drun-display-format: "{name}";  /* only the app name */
     case-sensitive: false;
     terminal: "kitty";              /* used when terminal based apps are launched */
 }
 
-/* styling lives in base.rasi (like wofi's base.css) */
 @theme "base.rasi"

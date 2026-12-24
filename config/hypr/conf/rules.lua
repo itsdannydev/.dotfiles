@@ -55,7 +55,7 @@ hl.layer_rule({
     name  = "blur-rofi",
     match = { namespace = "^rofi$" },
     blur  = true,
-    ignore_alpha = 0.5, -- skip the transparent corners outside the rounded border
+    ignore_alpha = 0.2, -- skip the transparent corners outside the rounded border
 })
 
 -- Blur behind waybar's groups

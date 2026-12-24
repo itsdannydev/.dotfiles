@@ -21,3 +21,6 @@ config/waybar/style.css
 
 # Ignore accent.rasi of rofi (dynamically made by its update_theme.sh script)
 config/rofi/accent.rasi
+
+# Ignore accent of mako (dynamically made by its update_theme.sh script)
+config/mako/accent
