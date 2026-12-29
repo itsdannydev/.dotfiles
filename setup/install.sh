@@ -34,6 +34,7 @@ modules=(
     "Bash:bash.sh"
     "Waybar:waybar.sh"
     "Rofi:rofi.sh"
+    "Mako:mako.sh"
     "DesktopEntries:desktop_entries.sh"
 )
 
