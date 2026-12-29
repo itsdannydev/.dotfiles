@@ -13,6 +13,20 @@
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 
+--========================================================================--
+--                                                                        --
+--                      !!!  KEEP IN SYNC  !!!                            --
+--                                                                        --
+--  This file and   setup/init.sh   start the same things.                --
+--                                                                        --
+--    autostart.lua  ->  every time Hyprland starts                       --
+--    init.sh        ->  once, at the end of install.sh                   --
+--                                                                        --
+--  Changed something here? Compare it with init.sh and update that       --
+--  file as well.                                                         --
+--                                                                        --
+--========================================================================--
+
 hl.on("hyprland.start", function()
 
     hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")

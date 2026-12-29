@@ -24,3 +24,6 @@ config/rofi/accent.rasi
 
 # Ignore accent of mako (dynamically made by its update_theme.sh script)
 config/mako/accent
+
+# Ignore the flag that says init.sh has already run on this machine
+setup/.initialized

@@ -79,6 +79,14 @@ echo "       cp \"$WALLPAPER_DIR/<your-wallpaper>.png\" \"$WALLPAPER_DIR/default
 echo "     The original keeps its name; default.png is just a copy of it."
 echo
 
+# Start everything for the current session (only works inside Hyprland)
+# Only on the first install: init.sh creates setup/.initialized when it has run
+if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" && ! -e "$DOTFILES_DIR/setup/.initialized" ]]; then
+    printf "%b==> %s%b\n" "$BLUE" "Current session" "$RESET"
+    bash "$DOTFILES_DIR/setup/init.sh"
+    echo
+fi
+
 line
 center "Installation Complete"
 line
