@@ -36,7 +36,9 @@ return {
                 if not pcall(vim.treesitter.start, args.buf) then return end
 
                 local lang = vim.treesitter.language.get_lang(args.match)
-                if lang and vim.treesitter.query.get(lang, 'indents') then
+                -- html keeps Neovim's own indentation: it follows the line above, while treesitter's goes by
+                -- nesting depth and jumps too far in files that don't indent every level by 4 spaces
+                if lang and lang ~= 'html' and vim.treesitter.query.get(lang, 'indents') then
                     -- scheduled, so Neovim's own filetype settings don't overwrite it
                     vim.schedule(function()
                         if vim.api.nvim_buf_is_valid(args.buf) then
