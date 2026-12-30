@@ -32,6 +32,7 @@ modules=(
     "Neovim:neovim.sh"
     "Hyprland:hyprland.sh"
     "Bash:bash.sh"
+    "Kitty:kitty.sh"
     "Waybar:waybar.sh"
     "Rofi:rofi.sh"
     "Mako:mako.sh"
