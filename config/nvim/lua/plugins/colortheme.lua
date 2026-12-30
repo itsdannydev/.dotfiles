@@ -1,10 +1,13 @@
 -- Themes that <leader>th switches between. The first one loads at startup
-local themes = { 'tokyodark', 'nightfly' }
+local themes = { 'tokyodark', 'nightfly', 'onedark' }
 
 return {
   'bluz71/vim-nightfly-colors',
   name = 'nightfly',
-  dependencies = { 'tiagovla/tokyodark.nvim' },
+  dependencies = {
+    'tiagovla/tokyodark.nvim',
+    'olimorris/onedarkpro.nvim', -- themes: onedark, onedark_vivid, onedark_dark
+  },
   lazy = false, -- Load this plugin immediately at startup
   priority = 1000,
   config = function()
@@ -23,6 +26,7 @@ return {
           NeoTreeGitStaged = { fg = '#95C561' },
         },
       }
+      require('onedarkpro').setup { options = { transparency = transparent } }
       vim.cmd.colorscheme(themes[current])
     end
     apply()

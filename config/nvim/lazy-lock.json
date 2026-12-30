@@ -11,6 +11,7 @@
   "nvim-treesitter": { "branch": "main", "commit": "cd617932b93b88306d0e54dfd74b1b79e94ab17a" },
   "nvim-ts-autotag": { "branch": "main", "commit": "1d0a655cbb22cfd01d489bf95e990b40d075b477" },
   "nvim-web-devicons": { "branch": "master", "commit": "1058ecdb7f3b6395dd464b02581ee0e4b1ff44d9" },
+  "onedarkpro.nvim": { "branch": "main", "commit": "24c806cb85c1f84d9faaff457cf7aa87c685a070" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "tokyodark.nvim": { "branch": "master", "commit": "d641d15fd1007649d1a9b35876ae05a2e1bde1df" }
 }
