@@ -1,39 +1,50 @@
-return { -- Highlight, edit, and navigate code
+-- Better highlighting and indentation: reads the actual structure of the code instead of using regex
+-- Needs tree-sitter-cli to build the languages (Arch: sudo pacman -S tree-sitter-cli)
+
+-- Languages to install. Already installed ones are skipped at startup
+local languages = {
+    'bash',
+    'c', 'cpp', 'python', 'java', 'rust', 'go', 'sql',
+    'html', 'css', 'javascript', 'typescript', 'tsx',
+    'lua', 'luadoc',
+    'markdown', 'markdown_inline',
+    'vim', 'vimdoc',
+    'regex',
+    'dockerfile',
+    'json', 'toml', 'yaml',
+    'gitignore',
+}
+
+return {
     'nvim-treesitter/nvim-treesitter',
+    branch = 'main',
     build = ':TSUpdate',
     lazy = false,
-    -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
     config = function()
-        require('nvim-treesitter.config').setup({
-              ensure_installed = { 
-                  'bash', 
-                  'c', 'python', 'java', 'rust', 'go', 'sql',
-                  'html', 'css', 'javascript', 'typescript', 'tsx',
-                  'lua', 'luadoc',
-                  'markdown', 'markdown_inline',
-                  'vim', 'vimdoc',
-                  'regex',
-                  'dockerfile',
-                  'json', 'toml', 'yaml',
-                  'gitignore',
-              },
-              -- Autoinstall languages that are not installed
-              auto_install = true,
-              highlight = {
-                enable = true,
-                -- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
-                --  If you are experiencing weird indenting issues, add the language to
-                --  the list of additional_vim_regex_highlighting and disabled languages for indent.
-                additional_vim_regex_highlighting = { 'ruby' },
-              },
-              indent = { enable = true, disable = { 'ruby' } },
-            -- There are additional nvim-treesitter modules that you can use to interact
-            -- with nvim-treesitter. You should go explore a few and see what interests you:
-            --
-            --    - Incremental selection: Included, see `:help nvim-treesitter-incremental-selection-mod`
-            --    - Show your current context: https://github.com/nvim-treesitter/nvim-treesitter-context
-            --    - Treesitter + textobjects: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
-        
+        if vim.fn.executable('tree-sitter') == 1 then
+            require('nvim-treesitter').install(languages)
+        else
+            vim.schedule(function()
+                vim.notify('tree-sitter-cli is not installed, so new languages cannot be added', vim.log.levels.WARN)
+            end)
+        end
+
+        -- The plugin only installs languages, highlighting and indentation are turned on per file
+        vim.api.nvim_create_autocmd('FileType', {
+            callback = function(args)
+                -- fails if there is no parser for this filetype: keep Neovim's normal highlighting then
+                if not pcall(vim.treesitter.start, args.buf) then return end
+
+                local lang = vim.treesitter.language.get_lang(args.match)
+                if lang and vim.treesitter.query.get(lang, 'indents') then
+                    -- scheduled, so Neovim's own filetype settings don't overwrite it
+                    vim.schedule(function()
+                        if vim.api.nvim_buf_is_valid(args.buf) then
+                            vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                        end
+                    end)
+                end
+            end,
         })
     end
 }

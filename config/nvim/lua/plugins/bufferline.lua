@@ -11,7 +11,9 @@ return {
                 numbers = "none", -- number shown on each buffer. other options = ordinal, buffer_id, both, function(...)
                 
                 -- Mouse actions
-                close_command = "bdelete! %d", -- force deletes buffer on clicking 'x'
+                close_command = function(bufnr) -- closes buffer on clicking 'x', asks first if there are unsaved changes
+                    require('bufdelete').bufdelete(bufnr, false)
+                end,
                 right_mouse_command = false, -- right mouse key is disabled
                 left_mouse_command = "buffer %d", -- left mouse key focuses the buffer
                 middle_mouse_command = false, -- middle mouse key is disabled

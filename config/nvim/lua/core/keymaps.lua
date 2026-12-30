@@ -38,7 +38,7 @@ vim.keymap.set('n', '<Right>', ':vertical resize -2<CR>', opts)
 vim.keymap.set('n', '<Tab>', ':bnext<CR>', opts)
 vim.keymap.set('n', '<S-Tab>', ':bprevious<CR>', opts)
 vim.keymap.set('n', '<leader>x', function() -- closes current buffer and switches to prev buffer
-    require('bufdelete').bufdelete(0,true)
+    require('bufdelete').bufdelete(0, false) -- false => asks first if there are unsaved changes
 end, opts)
 vim.keymap.set('n', '<leader>b', '<cmd> enew <CR>', opts) -- new buffer
 
