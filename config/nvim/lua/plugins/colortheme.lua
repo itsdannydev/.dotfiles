@@ -1,18 +1,42 @@
+-- Themes that <leader>th switches between. The first one loads at startup
+local themes = { 'tokyodark', 'nightfly' }
+
 return {
   'bluz71/vim-nightfly-colors',
   name = 'nightfly',
+  dependencies = { 'tiagovla/tokyodark.nvim' },
   lazy = false, -- Load this plugin immediately at startup
   priority = 1000,
   config = function()
-    vim.g.nightflyTransparent = true -- must be set before loading the theme
-    vim.cmd.colorscheme 'nightfly'
+    local current = 1
+    local transparent = true -- (default: true)
+
+    -- Load the current theme with the current transparency
+    local function apply()
+      vim.g.nightflyTransparent = transparent
+      package.loaded['nightfly'] = nil -- nightfly only reads the setting when it's first loaded
+      require('tokyodark').setup {
+        transparent_background = transparent,
+        custom_highlights = {
+          NeoTreeGitModified = { fg = '#D7A65F' }, -- yellow
+          NeoTreeGitAdded = { fg = '#95C561' }, -- green
+          NeoTreeGitStaged = { fg = '#95C561' },
+        },
+      }
+      vim.cmd.colorscheme(themes[current])
+    end
+    apply()
+
+    -- Switch to the next theme
+    vim.keymap.set('n', '<leader>th', function()
+      current = current % #themes + 1
+      apply()
+    end, { noremap = true, silent = true })
 
     -- Toggle transparent background
     vim.keymap.set('n', '<leader>trans', function()
-      vim.g.nightflyTransparent = not vim.g.nightflyTransparent
-      vim.cmd.colorscheme 'nightfly'
+      transparent = not transparent
+      apply()
     end, { noremap = true, silent = true })
   end
 }
-
-
