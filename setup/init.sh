@@ -13,6 +13,10 @@
 ##                                                                        ##
 ##========================================================================##
 
+# Pass these on to apps started by other apps (screen sharing, gtk blur).
+# GDK_WAYLAND_DISABLE needs its value here (same as in env.lua), this terminal may not have it yet
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP \
+    GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1
 
 start() {
     local name

@@ -42,10 +42,10 @@ hl.on("hyprland.start", function()
 
     -- Import Wayland environment for screen sharing
     hl.exec_cmd(
-        "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+        "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP GDK_WAYLAND_DISABLE"
     )
     hl.exec_cmd(
-        "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+        "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP GDK_WAYLAND_DISABLE"
     )
 
 end)
