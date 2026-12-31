@@ -39,3 +39,4 @@ base-devel              # C compiler for the languages
 
 # ---- AUR ----
 grimblast-git           # area screenshot keybind
+inlyne-bin              # markdown window in neovim

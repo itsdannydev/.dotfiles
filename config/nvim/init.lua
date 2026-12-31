@@ -43,4 +43,5 @@ require('lazy').setup({
   require 'plugins.treesitter',
   require 'plugins.autotag',
   require 'plugins.surround',
+  require 'plugins.markdown',
 })
