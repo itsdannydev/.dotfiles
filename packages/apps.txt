@@ -1,0 +1,9 @@
+# Apps I want on every system. The dotfiles work without them.
+# Names are for Arch, official repos only. AUR apps are in aur.txt.
+#
+# Install: grep -oE '^[^# ]+' apps.txt | sudo pacman -S --needed -
+
+firefox
+discord
+steam                   # needs the multilib repo enabled
+ollama

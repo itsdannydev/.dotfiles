@@ -1,0 +1,41 @@
+# Packages the dotfiles need. Something breaks if one is missing.
+#
+# Names are for Arch (pacman and yay). On other distros, install the equivalent packages.
+#
+# Install commands are in README.md. They look for the AUR heading below, so don't rename it.
+
+# ---- Official repos (pacman) ----
+
+# desktop
+hyprland                # needs Lua config support, tested on 0.57.2
+hyprpaper               # wallpaper
+hyprpolkitagent         # password prompts for apps that need admin rights
+waybar
+rofi
+mako                    # notifications
+kitty
+nautilus
+
+# scripts, keybinds and waybar modules
+imagemagick             # accent color from the wallpaper
+jq                      # screenshot and theme scripts
+grim                    # screenshots
+slurp                   # screenshots
+wl-clipboard            # screenshots
+brightnessctl           # brightness keys and waybar module
+playerctl               # media keys
+wireplumber             # volume keys (wpctl)
+pavucontrol             # opens when clicking the waybar volume
+power-profiles-daemon   # waybar module
+networkmanager          # waybar module (nmcli, nmtui)
+bluez                   # waybar module
+bluez-utils             # waybar module (bluetoothctl)
+
+# neovim
+neovim                  # tested on 0.13.0, older versions may break the plugins
+git                     # downloads the plugins
+tree-sitter-cli         # builds the languages
+base-devel              # C compiler for the languages
+
+# ---- AUR ----
+grimblast-git           # area screenshot keybind

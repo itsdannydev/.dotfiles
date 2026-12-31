@@ -97,25 +97,7 @@ This is wired up in `config/hypr/conf/autostart.lua` (`themectl init; waybar`). 
 
 ### Requirements
 
-- Hyprland (tested on Hyprland 0.57.2, needs a version with Lua config support)
-- Neovim (tested on NVIM v0.13.0)
-- Waybar (tested on Waybar v0.16.0)
-- Rofi (tested on Rofi 2.1.2)
-- hyprpaper (wallpaper)
-- mako (notifications)
-- hyprpolkitagent (password prompts for apps that need admin rights)
-- ImageMagick (`magick`, calculates the accent color from the wallpaper)
-- grim, slurp and wl-clipboard (screenshots)
-- jq (used by the screenshot and wallpaper scripts)
-- grimblast (area screenshot keybind)
-- brightnessctl (brightness keys and Waybar backlight)
-- playerctl (media keys)
-- power-profiles-daemon (Waybar power profile module)
-- NetworkManager (`nmcli`) and bluez-utils (`bluetoothctl`), used when clicking the Waybar network and bluetooth modules
-- kitty (terminal) and nautilus (file manager), the defaults set in `config/hypr/conf/variables.lua`
-- tree (optional, `cd` lists the directory with it if installed)
-- Git
-- Chromium Browser (if you want desktop entries)
+Everything the dotfiles need is listed in [`packages/dotfiles-requirements.txt`](packages/dotfiles-requirements.txt). See [`packages/README.md`](packages/README.md) for how to install it.
 
 ### Fonts
 
