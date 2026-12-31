@@ -15,6 +15,7 @@ rofi
 mako                    # notifications
 kitty
 nautilus
+xdg-desktop-portal-gtk  # passes the dark/light setting on to apps
 
 # scripts, keybinds and waybar modules
 imagemagick             # accent color from the wallpaper

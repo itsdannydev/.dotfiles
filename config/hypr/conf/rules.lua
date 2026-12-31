@@ -38,6 +38,14 @@ hl.window_rule({
     float = true,
 })
 
+-- Keep the markdown viewer readable while typing in another window
+hl.window_rule({
+    name  = "solid-inlyne",
+    match = { class = "^inlyne$" },
+
+    opaque = true,
+})
+
 
 
 ---------- LAYER RULES ---------
