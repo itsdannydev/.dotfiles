@@ -1,6 +1,8 @@
 brave-origin-bin
 grimblast-git
 inlyne-bin
+jdtls
+shellcheck-bin
 snapd
 timg
 yay

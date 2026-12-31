@@ -44,4 +44,6 @@ require('lazy').setup({
   require 'plugins.autotag',
   require 'plugins.surround',
   require 'plugins.markdown',
+  require 'plugins.completion',
+  require 'plugins.lsp',
 })

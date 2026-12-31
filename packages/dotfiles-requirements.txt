@@ -37,7 +37,19 @@ neovim                  # tested on 0.13.0, older versions may break the plugins
 git                     # downloads the plugins
 tree-sitter-cli         # builds the languages
 base-devel              # C compiler for the languages
+rust-analyzer           # language support for rust
+lua-language-server     # language support for lua
+pyright                 # language support for python
+typescript-language-server  # language support for javascript and typescript
+clang                   # language support for c and c++ (clangd)
+bash-language-server    # language support for bash
+vscode-html-languageserver  # language support for html
+vscode-css-languageserver   # language support for css
+vscode-json-languageserver  # language support for json
+tombi                   # language support for toml
 
 # ---- AUR ----
 grimblast-git           # area screenshot keybind
 inlyne-bin              # markdown window in neovim
+jdtls                   # language support for java in neovim
+shellcheck-bin          # bash warnings in neovim
