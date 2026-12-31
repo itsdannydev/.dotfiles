@@ -1,0 +1,5 @@
+brave-origin-bin
+grimblast-git
+snapd
+timg
+yay
